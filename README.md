@@ -4,9 +4,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Open-Agentic-Video-Editor is a fully browser-based, multi-track video editor with a built-in agentic AI assistant. No install, no uploads — projects and media stay local, while editing, preview, AI generation, transcription, analysis, and export all run in the browser through WebGPU, WebCodecs, Web Workers, OPFS, and the File System Access API.
+Open-Agentic-Video-Editor is a browser-based, multi-track video editor with a built-in AI assistant, built on [FreeCut](https://github.com/walterlow/freecut) by Walter Low. FreeCut provides the core timeline, editing, preview, storage and export engine; this fork focuses on conversational editing and narration. Projects and media use local browser storage, with WebGPU, WebCodecs, Web Workers, OPFS and the File System Access API. Cloud-backed AI features (Gemini and optional Cartesia TTS) send requests to the configured providers; they are not fully offline.
 
 The AI chat panel lets you describe edits in plain language. The agent calls timeline tools in a multi-turn loop, sees the results of each action, and can ask clarifying questions before acting — so complex edits work reliably without blind JSON generation.
+
+## What this fork adds
+
+- [Agentic editing and speech integration](https://github.com/jshreyansh/open-agentic-video-editor/commit/64083d5123f06feaea42618e49cf348d6c32e1bc): the assistant can call timeline tools, use their results to plan subsequent edits, ask for clarification and integrate narration into the editing workflow.
+- [Persistent voiceover recordings](https://github.com/jshreyansh/open-agentic-video-editor/commit/711d4f48daac1327571213c117e914b5e765f400): recorded audio is saved with the media library so it survives project reloads.
+
+FreeCut’s original MIT copyright notice is preserved in [LICENSE](LICENSE).
 
 ## Features
 
@@ -111,13 +118,24 @@ All visual effects and compositing paths are WebGPU-first, with fallbacks where 
 **Prerequisites:** Node.js 22+ recommended, npm 11+, and a modern Chromium browser.
 
 ```bash
-git clone https://github.com/shreyansjaiswal/open-agentic-video-editor.git
-cd open-agentic-video-editor/editor
-npm install
+git clone https://github.com/jshreyansh/open-agentic-video-editor.git
+cd open-agentic-video-editor
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in Chrome, Edge, Brave, or Arc.
+
+**Optional AI setup (local development):** AI provider credentials are needed for cloud-backed features. To use the Gemini agent, configure a Google Cloud project with Vertex AI access and Application Default Credentials. For example:
+
+```bash
+gcloud auth application-default login
+export GOOGLE_CLOUD_PROJECT=your-project-id
+# Optional: export GOOGLE_CLOUD_LOCATION=us-central1
+npm run dev
+```
+
+Run these environment exports in the same shell that starts the dev server. The Gemini proxy is configured for local development; avoid exposing it publicly. Cartesia TTS is optional and requires your own API key.
 
 ### Workflow
 
