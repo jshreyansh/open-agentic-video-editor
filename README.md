@@ -4,16 +4,28 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Open-Agentic-Video-Editor is a fully browser-based, multi-track video editor with a built-in agentic AI assistant. No install, no uploads — projects and media stay local, while editing, preview, AI generation, transcription, analysis, and export all run in the browser through WebGPU, WebCodecs, Web Workers, OPFS, and the File System Access API.
+Open-Agentic-Video-Editor is a fully browser-based, multi-track video editor with a built-in agentic AI assistant. Projects and media stay local, and editing, preview and export run in the browser through WebGPU, WebCodecs, Web Workers, OPFS, and the File System Access API. The AI assistant and AI voices send your request to Google or Cartesia, using your own credentials (see [`.env.example`](.env.example)).
 
 The AI chat panel lets you describe edits in plain language. The agent calls timeline tools in a multi-turn loop, sees the results of each action, and can ask clarifying questions before acting — so complex edits work reliably without blind JSON generation.
+
+**This is a fork of [FreeCut](https://github.com/walterlow/freecut), an open-source video editor licensed under MIT.** FreeCut provides the editor and its rendering engine: the multi-track timeline, preview, playback, effects and export. Its copyright notice is kept in [LICENSE](LICENSE).
+
+## What this fork adds
+
+- An AI chat panel and a Gemini agent loop that edits the timeline through tools
+- 22 editing tools for clips, tracks, media, captions and effects, plus one for asking you a question
+- Captions made from a script
+- AI voiceover through Cartesia or Gemini
+- Voiceover recording that lands on the timeline and is saved with the project
+
+These additions were built with AI coding agents. The start of the agent code is [`agent-loop.ts`](src/features/ai-chat/services/agent-loop.ts), and the tools are in [`tools/handlers`](src/features/ai-chat/tools/handlers).
 
 ## Features
 
 ### AI Agentic Editing
 
 - Multi-turn Gemini agent loop — AI calls tools, reads results, retries, and reasons across up to 8 iterations per request
-- 30+ timeline tools: query state, move/trim/split clips, add text, voiceovers, effects, transitions, and more
+- 22 timeline tools: query state, move/trim/split clips, add text, voiceovers, effects, transitions, and more
 - `ask_user` clarification tool — AI pauses and asks which clip or track you mean before acting
 - Live tool progress shown in the chat panel as each action executes
 - `add_captions_from_script` — paste a timestamped script and AI places captions over the video on a dedicated caption track
@@ -111,9 +123,9 @@ All visual effects and compositing paths are WebGPU-first, with fallbacks where 
 **Prerequisites:** Node.js 22+ recommended, npm 11+, and a modern Chromium browser.
 
 ```bash
-git clone https://github.com/shreyansjaiswal/open-agentic-video-editor.git
-cd open-agentic-video-editor/editor
-npm install
+git clone https://github.com/jshreyansh/open-agentic-video-editor.git
+cd open-agentic-video-editor
+npm ci
 npm run dev
 ```
 
@@ -242,4 +254,4 @@ Open-Agentic-Video-Editor is open source. Contributions, bug reports, and featur
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). FreeCut's copyright and license notices are kept there.
